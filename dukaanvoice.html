@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><title>DukaanVoice AI</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#fbf8f1;--card:rgba(255,255,255,.72);--tx:#14211c;--mu:#5c6b64;--bd:rgba(20,33,28,.09);--g:#0b8f5f;--b:#2f5bff;--v:#7c5cff;--c:#ff6b5a;--go:#f2b134;--sh:0 8px 30px rgba(20,60,40,.10);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1311;--card:rgba(28,40,36,.7);--tx:#eef5f1;--mu:#9bb0a7;--bd:rgba(255,255,255,.09);--sh:0 8px 30px rgba(0,0,0,.4);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0c1311;--card:rgba(28,40,36,.7);--tx:#eef5f1;--mu:#9bb0a7;--bd:rgba(255,255,255,.09);--sh:0 8px 30px rgba(0,0,0,.4);color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--bg);color:var(--tx);overflow:hidden}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(500px 400px at 10% 0,rgba(11,143,95,.18),transparent),radial-gradient(500px 400px at 100% 20%,rgba(124,92,255,.15),transparent),radial-gradient(500px 400px at 60% 100%,rgba(255,107,90,.12),transparent);pointer-events:none}
+#app{position:relative;display:flex;height:100%}
+aside{width:220px;padding:20px 14px;display:flex;flex-direction:column;gap:6px;border-right:1px solid var(--bd);background:var(--card);backdrop-filter:blur(18px)}
+.logo{font-weight:800;font-size:19px;padding:6px 10px 18px;background:linear-gradient(90deg,var(--g),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.nv{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:14px;border:0;background:none;color:var(--mu);font:600 14px inherit;cursor:pointer;transition:.2s;text-align:left}
+.nv:hover{background:rgba(11,143,95,.08);color:var(--tx)}.nv.on{background:linear-gradient(135deg,var(--g),#18b57d);color:#fff;box-shadow:0 6px 16px rgba(11,143,95,.3)}
+main{flex:1;overflow-y:auto;padding:24px;scroll-padding-top:env(safe-area-inset-top,0px)}
+.wrap{max-width:1000px;margin:auto}
+h1{font-size:clamp(26px,4vw,40px);margin:0 0 6px;line-height:1.15;letter-spacing:-.02em}
+.w{display:inline-block;opacity:0;transform:translateY(14px);filter:blur(8px);animation:wi .7s forwards}
+@keyframes wi{to{opacity:1;transform:none;filter:none}}
+.sub{color:var(--mu);margin:0 0 20px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:22px;padding:18px;box-shadow:var(--sh);backdrop-filter:blur(16px);animation:up .5s both}
+@keyframes up{from{opacity:0;transform:translateY(16px)}}
+.grid{display:grid;gap:14px}.g4{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.stat small{color:var(--mu);font-weight:600}.stat b{display:block;font-size:26px;margin-top:4px}
+.btn{border:0;border-radius:14px;padding:11px 16px;font:700 14px inherit;cursor:pointer;color:#fff;background:linear-gradient(135deg,var(--b),var(--v));transition:.15s;box-shadow:0 6px 16px rgba(47,91,255,.25)}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:scale(.96)}
+.btn.g{background:linear-gradient(135deg,var(--g),#18b57d)}.btn.c{background:var(--c)}.btn.l{background:var(--card);color:var(--tx);border:1px solid var(--bd);box-shadow:none}
+input,select{width:100%;padding:11px 13px;border-radius:12px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:500 14px inherit}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.sp{justify-content:space-between}
+.orbbox{height:260px;position:relative;display:grid;place-items:center}
+.orbbox canvas{width:100%!important;height:100%!important}
+.mic{position:absolute;bottom:6px;width:64px;height:64px;border-radius:50%;font-size:26px;padding:0}
+.mic.on{animation:pu 1.2s infinite;background:var(--c)}@keyframes pu{50%{box-shadow:0 0 0 14px rgba(255,107,90,.2)}}
+.chat{height:340px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:4px}
+.m{max-width:86%;padding:10px 14px;border-radius:16px;font-size:14px;animation:up .3s both;white-space:pre-wrap}
+.m.u{align-self:flex-end;background:linear-gradient(135deg,var(--b),var(--v));color:#fff}.m.a{align-self:flex-start;background:var(--card);border:1px solid var(--bd)}.m.e{border-color:var(--c);color:var(--c)}
+.tl{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--bd);animation:up .4s both}.ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:rgba(47,91,255,.12);flex:none}
+.pill{font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px}.lo{background:rgba(255,107,90,.15);color:var(--c)}.ok{background:rgba(11,143,95,.15);color:var(--g)}
+.badge{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:12px;z-index:5;font-size:11px;font-weight:700;background:var(--go);color:#3a2a00;padding:4px 10px;border-radius:99px}
+nav.bot{display:none}
+#modal,#onb{position:fixed;inset:0;background:rgba(10,20,16,.5);backdrop-filter:blur(8px);display:none;place-items:center;z-index:20;padding:16px}
+#onb{background:var(--bg);z-index:30}#onb .card{max-width:440px;width:100%;text-align:center}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:10px 18px;border-radius:99px;font-weight:600;z-index:40;font-size:14px}
+table{width:100%;border-collapse:collapse}td,th{padding:9px 6px;text-align:left;border-bottom:1px solid var(--bd);font-size:14px}th{color:var(--mu);font-size:12px}
+@media(max-width:760px){aside{display:none}main{padding:16px 14px 96px}nav.bot{display:flex;position:fixed;left:0;right:0;bottom:0;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));background:var(--card);backdrop-filter:blur(18px);border-top:1px solid var(--bd);z-index:10;justify-content:space-around}nav.bot .nv{flex-direction:column;gap:2px;font-size:10px;padding:6px 4px}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition:none!important}}
+.card{transition:transform .25s,box-shadow .25s}.card:hover{transform:translateY(-3px);box-shadow:0 16px 44px rgba(20,60,40,.18)}.logo{background-size:200% auto;animation:sh 6s linear infinite}@keyframes sh{to{background-position:200% center}}
+.qa{display:grid;gap:4px;place-items:center;padding:16px 8px;border-radius:20px;border:1px solid var(--bd);background:var(--card);backdrop-filter:blur(14px);box-shadow:var(--sh);font:700 13px inherit;color:var(--tx);cursor:pointer;transition:.2s}.qa:hover{transform:translateY(-3px) scale(1.02);border-color:var(--g)}
+.bar{height:12px;border-radius:9px;background:rgba(127,127,127,.18);overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--g),var(--b),var(--v));border-radius:9px;transition:width 1s}
+@keyframes fl{to{transform:translate(var(--x),-240px) scale(.4);opacity:0}}::-webkit-scrollbar{width:8px}::-webkit-scrollbar-thumb{background:rgba(127,127,127,.3);border-radius:9px}
+</style></head><body>
+<div class="badge" id="badge">DEMO MODE · data saved on this device only</div>
+<div id="app"><aside id="side"></aside><main><div class="wrap" id="view"></div></main><nav class="bot" id="bot"></nav></div>
+<div id="modal"><div class="card" style="max-width:420px;width:100%" id="mbody"></div></div>
+<div id="onb"><div class="card" id="obody"></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>'₹'+Math.round(n).toLocaleString('en-IN'),uid=()=>Math.random().toString(36).slice(2,9);
+const NAV=[['home','🏠','Home'],['voice','🎙️','Voice'],['sales','💰','Sales'],['udhaar','📒','Udhaar'],['inv','📦','Stock'],['stats','📊','Analytics'],['set','⚙️','Settings']];
+let db={sales:[],cust:{},prods:[],log:[]},S={view:'home',lang:'hinglish',theme:'',done:false,speak:true},msgs=[],pend=null,state='idle',rec=null,range='d',sel=null;
+function load(){try{const d=JSON.parse(localStorage.getItem('dv1'));if(d){db=d.db;S=Object.assign(S,d.S)}}catch(e){}}
+function save(){try{localStorage.setItem('dv1',JSON.stringify({db,S}))}catch(e){toast('Could not save: storage unavailable')}}
+function toast(t){const e=document.createElement('div');e.className='toast';e.textContent=trs(t);document.body.append(e);setTimeout(()=>e.remove(),2200)}
+const SOD=(d=new Date())=>{d=new Date(d);d.setHours(0,0,0,0);return d.getTime()};
+const log=(ic,t)=>{db.log.unshift({ts:Date.now(),ic,t});db.log=db.log.slice(0,60)};
+const bal=n=>(db.cust[n]||[]).reduce((a,t)=>a+t.amt,0);
+const today=type=>db.sales.filter(s=>s.type===type&&s.ts>=SOD()).reduce((a,s)=>a+s.amt,0);
+const ago=ts=>{const m=Math.round((Date.now()-ts)/6e4);return m<1?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' hr ago':new Date(ts).toLocaleDateString('en-IN',{day:'numeric',month:'short'})};
+// ---------- 3D orb ----------
+let R,sc,cam,orb,rings=[],pts,cv;
+function initOrb(){if(R||!window.THREE)return;cv=document.createElement('canvas');R=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,1.5));sc=new THREE.Scene();cam=new THREE.PerspectiveCamera(45,1,.1,50);cam.position.z=5;
+orb=new THREE.Mesh(new THREE.IcosahedronGeometry(1,3),new THREE.MeshStandardMaterial({color:0x0b8f5f,roughness:.2,metalness:.3,transparent:true,opacity:.85,emissive:0x0b8f5f,emissiveIntensity:.3}));sc.add(orb);
+[0x2f5bff,0x7c5cff,0xf2b134].forEach((c,i)=>{const r=new THREE.Mesh(new THREE.TorusGeometry(1.5+i*.3,.012,8,90),new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:.7}));r.rotation.set(1+i,i,0);rings.push(r);sc.add(r)});
+const g=new THREE.BufferGeometry(),a=[];for(let i=0;i<160;i++){const p=Math.random()*6.28,t=Math.acos(2*Math.random()-1),d=2+Math.random();a.push(d*Math.sin(t)*Math.cos(p),d*Math.sin(t)*Math.sin(p),d*Math.cos(t))}
+g.setAttribute('position',new THREE.Float32BufferAttribute(a,3));pts=new THREE.Points(g,new THREE.PointsMaterial({color:0xff6b5a,size:.04}));sc.add(pts);
+sc.add(new THREE.AmbientLight(0xffffff,.7));const l=new THREE.PointLight(0xffffff,1.2);l.position.set(3,3,4);sc.add(l);
+let mx=0;addEventListener('pointermove',e=>mx=(e.clientX/innerWidth-.5)*.6);
+const cols={idle:0x0b8f5f,listening:0xff6b5a,processing:0x7c5cff,speaking:0x2f5bff,error:0xd93025,success:0x0b8f5f};
+const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+(function loop(t){requestAnimationFrame(loop);if(!cv.isConnected)return;const h=cv.parentNode,w=h.clientWidth,hh=h.clientHeight;if(cv.width!==w*R.getPixelRatio()){R.setSize(w,hh,false);cam.aspect=w/hh;cam.updateProjectionMatrix()}
+t*=.001;const k=state==='listening'?1+.12*Math.sin(t*9):state==='processing'?1+.05*Math.sin(t*14):state==='speaking'?1+.1*Math.abs(Math.sin(t*5)):1+.03*Math.sin(t*1.5);
+if(!rm){orb.scale.setScalar(k);orb.rotation.y=t*(state==='processing'?2:.3);rings.forEach((r,i)=>{r.rotation.z=t*(.3+i*.2)*(state==='idle'?1:3)});pts.rotation.y=t*.1+mx;orb.position.y=Math.sin(t)*.08}
+const c=new THREE.Color(cols[state]||cols.idle);orb.material.color.lerp(c,.08);orb.material.emissive.lerp(c,.08);R.render(sc,cam)})(0)}
+function mountOrb(){initOrb();const h=$('#orbhost');if(h&&cv)h.prepend(cv)}
+const setState=s=>{state=s;const m=$('#mic');if(m)m.classList.toggle('on',s==='listening')};
+// ---------- parsing ----------
+const HM={'उधार':'udhaar','उधारी':'udhaar','रुपये':'','रुपए':'','रुपया':'','रू':'','को':'ko','ने':'ne','दिया':'diya','दिए':'diye','दी':'diya','बिक्री':'sales','सेल्स':'sales','सेल':'sale','हुई':'hui','हुआ':'hui','हुयी':'hui','आज':'aaj','कल':'kal','खर्च':'kharcha','खर्चा':'kharcha','कितना':'kitna','कितनी':'kitni','कितने':'kitne','बाकी':'baaki','स्टॉक':'stock','जोड़':'add','जोड़ो':'add','बेचा':'becha','वापस':'wapas','जमा':'jama','मुनाफा':'munafa','मेरी':'meri','मेरा':'mera'};
+function norm(t){return t.replace(/[०-९]/g,d=>'०१२३४५६७८९'.indexOf(d)).split(/\s+/).map(w=>HM[w.replace(/[।,.?]/g,'')]??w).join(' ')}
+function parse(t){const x=norm(t).toLowerCase().replace(/₹|rs\.?|rupaye|rupees|rupay/g,' '),nums=(x.match(/\d[\d,]*(\.\d+)?/g)||[]).map(n=>+n.replace(/,/g,'')),amt=nums[0];
+let ts=Date.now();if(/\bkal\b|yesterday/.test(x))ts-=864e5;
+if(/kitna|kitni|kitne|how much|baaki|balance|total|show|batao|dikhao|\?/.test(x)&&!/\bko\b.*(diya|di)\b/.test(x))return{type:'query',q:x};
+let m=x.match(/([a-z\u0900-\u097f]+)\s+ko\s+\d.*?(udhaar|udhar|credit|diya|diye)/)||x.match(/([a-z\u0900-\u097f]+)\s+ko\s+(udhaar|udhar|credit)/);
+if(m&&amt&&/udhaar|udhar|credit/.test(x))return{type:'udhaar',name:cap(m[1]),amt,ts};
+m=x.match(/([a-z\u0900-\u097f]+)\s+ne\s+\d/)||x.match(/(?:from|se)\s+([a-z]+)/);
+if(m&&amt&&/diye|diya|wapas|jama|paid|payment|received|return|chukaya/.test(x))return{type:'payment',name:cap(m[1]),amt,ts};
+const p=db.prods.find(p=>x.includes(p.name.toLowerCase()));
+if(p&&amt&&/add|aaya|badha|stock|restock|mila|becha|sold|kam|bik/.test(x))return{type:'stock',pid:p.id,name:p.name,d:/becha|sold|kam|bik/.test(x)?-amt:amt};
+if(amt&&/kharch|expense|spent|kharida|bill/.test(x))return{type:'expense',amt,desc:t.slice(0,60),ts};
+if(amt&&/sale|sales|bikri|becha|hui|sold|bech/.test(x))return{type:'sale',amt,desc:t.slice(0,60),ts};
+return{type:'unknown'}}
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+function answer(q){const L=S.lang==='english';const sn=today('sale'),ex=today('expense');
+const nm=Object.keys(db.cust).find(n=>q.includes(n.toLowerCase()));
+if(/hisaab|summary|closing|report/.test(q))return daySummary();if(nm&&/sakta|safe|risk|chahiye|should|can i|dena/.test(q))return creditAdvice(nm,q);if(nm)return L?`${nm} owes you ${fmt(bal(nm))}.`:`${nm} ka ${fmt(bal(nm))} udhaar baaki hai.`;
+if(/udhaar|udhar|credit|outstanding/.test(q)){const t=Object.keys(db.cust).reduce((a,n)=>a+Math.max(0,bal(n)),0);return L?`Total outstanding udhaar: ${fmt(t)} across ${Object.keys(db.cust).filter(n=>bal(n)>0).length} customers.`:`Kul udhaar baaki: ${fmt(t)} (${Object.keys(db.cust).filter(n=>bal(n)>0).length} customers).`}
+if(/kharch|expense/.test(q))return L?`Today's expenses: ${fmt(ex)}.`:`Aaj ka kharcha: ${fmt(ex)}.`;
+if(/stock|inventory|maal|low/.test(q)){const lo=db.prods.filter(p=>p.qty<=p.low);return lo.length?(L?'Low stock: ':'Kam stock: ')+lo.map(p=>`${p.name} (${p.qty})`).join(', '):(L?'No items are low on stock.':'Koi item kam stock mein nahi hai.')}
+if(/profit|munafa/.test(q))return L?`Today's net: ${fmt(sn-ex)} (sales ${fmt(sn)} − expenses ${fmt(ex)}).`:`Aaj ka munafa: ${fmt(sn-ex)} (sales ${fmt(sn)} − kharcha ${fmt(ex)}).`;
+return L?`Today's sales: ${fmt(sn)} from ${db.sales.filter(s=>s.type==='sale'&&s.ts>=SOD()).length} transactions.`:`Aaj ki sales: ${fmt(sn)} (${db.sales.filter(s=>s.type==='sale'&&s.ts>=SOD()).length} transactions).`}
+// ---------- voice ----------
+function say(t){if(!S.speak||!window.speechSynthesis)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/[✕✅\-]/g,' '));u.lang=S.lang==='english'?'en-IN':'hi-IN';u.onstart=()=>setState('speaking');u.onend=()=>{setState('idle');if(S.hf&&S.view==='voice')setTimeout(listen,500)};speechSynthesis.speak(u)}catch(e){}}
+function bot(t,err){msgs.push({r:'a',t,err});drawChat();if(!err)say(t)}
+function listen(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!SR){bot('Speech recognition is not supported in this browser. Please type your command below.',1);setState('error');return}
+if(state==='listening'){rec&&rec.stop();return}
+rec=new SR();rec.lang=S.lang==='hindi'?'hi-IN':'en-IN';rec.interimResults=false;let got=0;
+rec.onstart=()=>setState('listening');rec.onerror=e=>{got=1;S.hf=false;setState('error');const H={'not-allowed':'Microphone is blocked. Allow mic access, or open this page in its own browser tab (embedded views often block the mic). You can type meanwhile.','service-not-allowed':'Speech service is blocked here. Open this page in its own Chrome tab, or type your command.','no-speech':'I didn’t hear anything. Tap the mic and speak again.','network':'Speech recognition needs an internet connection.','audio-capture':'No microphone found.'};bot(H[e.error]||('Mic error: '+e.error),1);setTimeout(()=>setState('idle'),1500)};
+rec.onresult=e=>{got=1;handle(e.results[0][0].transcript)};rec.onend=()=>{if(!got){bot('I didn’t catch anything. If this keeps happening, open the page in its own Chrome tab (mic is often blocked in embedded views) or type your command.',1)}if(state==='listening')setState('idle')};try{rec.start()}catch(e){bot('Could not start the microphone: '+e.message,1)}}
+const CH=['Customer paise nahi de raha','Maal kam ho gaya','Sales kam hai','Entry galat ho gayi','Mic kaam nahi kar raha','Kaise use karun?','Aaj ka hisaab batao'];
+const En=()=>S.lang==='english',sm=(ty,f,t)=>db.sales.filter(s=>s.type===ty&&s.ts>=SOD()-f*864e5&&s.ts<SOD()-t*864e5+864e5).reduce((a,s)=>a+s.amt,0);
+const HELP=[
+{k:/\bmic\b|microphone|awaaz|sunai|voice.*(nahi|not|work)|kaam nahi kar/,
+a:`Mic kaam na kare to:
+1. Browser mein microphone Allow kijiye (Chrome sabse accha hai).
+2. Internet chalu rakhiye.
+3. Mic dabakar saaf aur dheere bolein, ya neeche likhkar bhejein.
+4. Page ko seedhe apne browser ke tab mein kholiye.`,
+e:`If the mic is not working:
+1. Allow microphone access in your browser (Chrome works best).
+2. Keep the internet on.
+3. Tap the mic and speak clearly, or type below instead.
+4. Open this page directly in its own browser tab.`},
+{k:/galti|galat|ghalat|wrong|mistake|undo|sudhar|correct|delete|hatao|edit/,
+a:`Galti sudharne ke liye:
+1. Sales screen mein us record par Edit ya ✕ dabayiye.
+2. Udhaar screen mein customer chuniye aur galat entry par Undo dabayiye.
+3. Voice se likhte waqt confirm card mein amount ya naam badal sakte hain.`,
+e:`To fix a mistake:
+1. On the Sales screen press Edit or ✕ on that record.
+2. On the Udhaar screen pick the customer and press Undo on the wrong entry.
+3. When saving by voice, you can change the amount or name on the confirm card.`},
+{k:/paise nahi|paisa nahi|udhaar nahi|udhar nahi|nahi de|nahi chuk|wapas nahi|vasool|recover|not paying|wont pay|pending money/,
+a:`Udhaar wapas lene ke tareeke:
+1. Customer ko pyaar se call ya WhatsApp par yaad dilaiye, sabke saamne nahi.
+2. Poora na ho to thoda-thoda payment maang lijiye aur Udhaar screen mein Receive payment se likh lijiye.
+3. Har customer ki limit tay karein. Purana baaki chuke tabhi naya udhaar dein.
+4. UPI QR rakhein taaki payment turant ho jaye.`,
+e:`Ways to recover udhaar:
+1. Remind the customer politely by call or WhatsApp, never in front of others.
+2. Ask for part payments and record each one with Receive payment.
+3. Set a credit limit per customer and give new credit only after old dues are paid.
+4. Keep a UPI QR so payment is instant.`,
+d:()=>{const d=Object.keys(db.cust).map(n=>[n,bal(n)]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,3);return d.length?(En()?'\n\nYour top pending: ':'\n\nAapke sabse zyada baaki: ')+d.map(x=>x[0]+' '+fmt(x[1])).join(', ')+'.':''}},
+{k:/(maal|stock|saman|item).*(kam|khatam|nahi|low|short|out)|khatam ho|running out|restock/,
+a:`Maal kam ho raha hai to:
+1. Inventory mein low-stock items dekhiye.
+2. Jo sabse zyada bikta hai use pehle mangwayiye.
+3. Supplier ko aaj hi order dein.
+4. Maal aane par bolkar jodein, jaise Rice 10 stock add.`,
+e:`If stock is running low:
+1. Check the low-stock items in Inventory.
+2. Reorder your fastest-selling items first.
+3. Place the supplier order today.
+4. When stock arrives, say for example: Rice 10 stock add.`,
+d:()=>{const l=db.prods.filter(p=>p.qty<=p.low);return l.length?(En()?'\n\nLow right now: ':'\n\nAbhi kam hai: ')+l.map(p=>p.name+' ('+p.qty+')').join(', ')+'.':''}},
+{k:/(sales|bikri|dhandha|business|grahak|customer|dukaan).*(kam|slow|down|mandi|nahi aa|ghat)|badha|increase|boost|grow/,
+a:`Sales badhane ke liye:
+1. Analytics mein dekhiye kaun sa din kamzor hai.
+2. Chhoti offer ya combo rakhein, jaise atta aur dal saath.
+3. Aas-paas ke logon ko WhatsApp par home delivery ka message bhejein.
+4. Jo cheez zyada bikti hai uska stock khatam na hone dein.`,
+e:`To grow sales:
+1. Check Analytics to see which day is weak.
+2. Offer small combos, like atta with dal.
+3. Message nearby customers on WhatsApp about home delivery.
+4. Never let your best-selling items run out.`,
+d:()=>{const a=sm('sale',6,0),b=sm('sale',13,7);return a||b?(En()?`\n\nLast 7 days: ${fmt(a)} vs ${fmt(b)} the week before.`:`\n\nPichhle 7 din: ${fmt(a)}, usse pehle ke 7 din: ${fmt(b)}.`):''}},
+{k:/nuksan|loss|munafa kam|profit.*(nahi|kam|low)|kharcha.*(zyada|jyada|badh)|expense.*(high|more)/,
+a:`Kharcha zyada ya nuksan ho to:
+1. Analytics mein sales aur kharcha ka fark dekhiye.
+2. Faltu kharche ghatayiye.
+3. Kam bikne wala maal kam mangwayiye.
+4. Rozana ka hisaab likhna na bhoolein.`,
+e:`If expenses are high or you are making a loss:
+1. Compare sales and expenses in Analytics.
+2. Cut unnecessary spending.
+3. Order less of slow-moving items.
+4. Record every day without fail.`,
+d:()=>{const s=sm('sale',6,0),e=sm('expense',6,0);return s||e?(En()?`\n\nLast 7 days: sales ${fmt(s)}, expenses ${fmt(e)}, difference ${fmt(s-e)}.`:`\n\nPichhle 7 din: sales ${fmt(s)}, kharcha ${fmt(e)}, fark ${fmt(s-e)}.`):''}},
+{k:/data.*(gaya|lost|delete|safe)|backup|surakshit|secure/,
+a:`Abhi aapka data sirf is browser mein save hai (demo mode). Settings mein Export JSON se backup lijiye aur browser ka data clear na karein.`,
+e:`Right now your data is saved only in this browser (demo mode). Use Export JSON in Settings for a backup and do not clear browser data.`},
+{k:/gst|upi|licen[sc]e|\btax\b|registration|fssai|invoice/,
+a:`GST, UPI aur license ke niyam badalte rehte hain, isliye sahi jaankari ke liye apne CA ya sarkari portal se confirm karein. Aam salah: UPI QR rakhein aur har bikri ka record rakhein.`,
+e:`GST, UPI and licence rules change, so please confirm with your CA or the official portal. General tip: keep a UPI QR and record every sale.`},
+{k:/kaise|how (to|do|can)|help|madad|kya kar sakta|guide|samjha|batao kya/,
+a:`Main aise madad kar sakta hoon:
+- Aaj 1500 ki sales hui
+- Rahul ko 300 udhaar diya
+- Rahul ne 100 diye
+- Rice 10 stock add
+- Meri aaj kitni sales hui?
+Aap apni dikkat bhi bol sakte hain, jaise: customer paise nahi de raha.`,
+e:`Here is how I can help:
+- Aaj 1500 ki sales hui
+- Rahul ko 300 udhaar diya
+- Rahul ne 100 diye
+- Rice 10 stock add
+- Meri aaj kitni sales hui?
+You can also just describe a problem, like: customer is not paying.`}];
+const helpFind=t=>{const x=norm(t).toLowerCase();return HELP.find(h=>h.k.test(x))};
+const helpReply=h=>(En()?h.e:h.a)+(h.d?h.d():'');
+const helpFallback=()=>En()?`I did not fully understand. Tell me your problem in a different way, for example: customer is not paying, stock is low, sales are down, I made a wrong entry, or the mic is not working. I only give guidance from built-in tips and your saved records.`:`Mujhe poori baat samajh nahi aayi. Apni dikkat doosre tareeke se bataiye, jaise: customer paise nahi de raha, maal kam ho gaya, sales kam hai, entry galat ho gayi, ya mic kaam nahi kar raha. Main sirf built-in salah aur aapke saved records se madad karta hoon.`;
+const MS=864e5,FEST=[['Christmas',12,25,'cakes, candles, gifts'],['New Year',1,1,'snacks, cold drinks, sweets'],['Lohri',1,13,'peanuts, gajak, rewri, til'],['Makar Sankranti',1,14,'til-gud, kites, sweets'],['Republic Day',1,26,'flags, sweets, snacks']];
+const applyBig=()=>{document.body.style.zoom=S.big?1.2:1};
+const wa=t=>'https://wa.me/?text='+encodeURIComponent(t);
+function trust(n){const t=db.cust[n]||[],g=t.filter(x=>x.amt>0),gv=g.reduce((a,x)=>a+x.amt,0),pd=-t.filter(x=>x.amt<0).reduce((a,x)=>a+x.amt,0),b=bal(n),ps=t.filter(x=>x.amt<0).map(x=>x.ts),lp=ps.length?Math.max(...ps):(g[0]?g[0].ts:Date.now()),days=Math.floor((Date.now()-lp)/MS),r=gv?pd/gv:1,avg=g.length?gv/g.length:300;
+const l=!g.length?'New':b<=0?'Safe':(r>=.7&&days<=30)?'Safe':(r>=.4&&days<=45)?'Careful':'Risky';
+const lim=l==='Safe'?Math.max(500,Math.round(avg*3/100)*100):l==='Careful'?Math.max(200,Math.round(avg*1.5/100)*100):l==='New'?300:0;return{l,lim,b,days,r}}
+function trustBadge(n){const t=trust(n),c={Safe:'ok',Careful:'',Risky:'lo',New:''}[t.l],s=t.l==='Careful'?'background:rgba(242,177,52,.25);color:#8a5a00':t.l==='New'?'background:rgba(47,91,255,.12);color:var(--b)':'';return`<span class='pill ${c}' style='${s}'>${t.l}</span>`}
+function creditAdvice(n,q){const t=trust(n),a=+(q.match(/\d+/)||[0])[0],ok=t.l!=='Risky'&&(!a||t.b+a<=t.lim);return En()?`${n} is rated ${t.l}. Pending ${fmt(t.b)}, suggested limit ${fmt(t.lim)}. `+(ok?'Giving more credit looks reasonable.':'Better collect the old dues first.'):`${n} ki rating: ${t.l}. Abhi baaki ${fmt(t.b)}, suggested limit ${fmt(t.lim)}. `+(ok?'Udhaar dena theek lagta hai.':'Pehle purana udhaar vasool kijiye.')}
+function remind(n){const L=n?[n]:Object.keys(db.cust).filter(x=>bal(x)>0);if(!L.length)return toast(En()?'No pending udhaar':'Koi udhaar baaki nahi');
+const msg=x=>(En()?`Hello ${x}, a gentle reminder: ${fmt(bal(x))} is pending at ${S.shop||'our shop'}. Please pay when convenient. Thank you!`:`Namaste ${x} ji, ${S.shop||'hamari dukaan'} mein aapka ${fmt(bal(x))} baaki hai. Suvidha ho to de dijiye. Shukriya 🙏`)+(S.upi?` UPI: ${S.upi}`:'');
+modal(`<b>💬 WhatsApp reminders</b><p class='sub'>Opens WhatsApp with a polite message. You pick the contact and press send.</p>`+L.map(x=>`<div class='row sp' style='margin-bottom:8px'><span>${esc(x)} · ${fmt(bal(x))}</span><a class='btn g' style='text-decoration:none' target='_blank' rel='noopener' href='${wa(msg(x))}'>Send</a></div>`).join('')+`<button class='btn l' onclick='closeM()'>Close</button>`)}
+const dl=p=>{const s=(db.sv||[]).filter(x=>x.pid===p.id&&x.ts>Date.now()-14*MS).reduce((a,x)=>a+x.q,0);return s?p.qty/(s/14):null};
+const daysLeft=p=>{const d=dl(p);return d===null?'':d<1?(En()?'May run out today':'Aaj khatam ho sakta hai'):'~'+Math.floor(d)+(En()?' days left':' din ka stock')};
+function reorder(){const l=db.prods.filter(p=>p.qty<=p.low||(dl(p)!==null&&dl(p)<=5));if(!l.length)return toast(En()?'Nothing to reorder':'Abhi kuch mangwana nahi hai');const t=(S.shop||'Dukaan')+' order list:\n'+l.map(p=>`- ${p.name}: ${Math.max(1,p.low*3-p.qty)}`).join('\n');
+modal(`<b>📲 Reorder list</b><p style='white-space:pre-wrap'>${esc(t)}</p><div class='row'><a class='btn g' style='text-decoration:none' target='_blank' rel='noopener' href='${wa(t)}'>Send to supplier</a><button class='btn l' onclick='closeM()'>Close</button></div>`)}
+function health(){const g=Object.values(db.cust).flat(),gv=g.filter(t=>t.amt>0).reduce((a,t)=>a+t.amt,0),pd=-g.filter(t=>t.amt<0).reduce((a,t)=>a+t.amt,0),s=sm('sale',29,0),e=sm('expense',29,0),tp=db.prods.length,lo=db.prods.filter(p=>p.qty<=p.low).length,has=db.sales.length>0||g.length>0;
+const a=Math.round(40*(gv?Math.min(1,pd/gv):1)),b=Math.round(30*(s?Math.min(1,Math.max(0,(s-e)/s)/.3):0)),c=Math.round(30*(tp?1-lo/tp:1)),f=[[En()?'Collections':'Vasooli',a,40],[En()?'Profit':'Munafa',b,30],['Stock',c,30]],w=f.reduce((x,y)=>y[1]/y[2]<x[1]/x[2]?y:x),wi=f.indexOf(w);
+return{sc:has?a+b+c:0,f,has,tip:has?[En()?'Collect pending udhaar to improve.':'Udhaar vasool karke score badhayein.',En()?'Cut expenses or raise sales.':'Kharcha ghatayiye ya sales badhayiye.',En()?'Restock low items.':'Kam stock wala maal mangwayiye.'][wi]:(En()?'Add a sale to see your score.':'Ek sale jodiye, score dikhega.')}}
+function insights(){const o=[],D=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],w=Array(7).fill(0);db.sales.filter(x=>x.type==='sale').forEach(x=>w[new Date(x.ts).getDay()]+=x.amt);const m=Math.max(...w);if(m>0)o.push(`📈 ${En()?'Your best day':'Sabse accha din'}: ${D[w.indexOf(m)]}`);
+const d=Object.keys(db.cust).map(n=>[n,bal(n)]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1])[0];if(d)o.push(`📒 ${En()?'Top pending':'Sabse zyada baaki'}: ${d[0]} ${fmt(d[1])}`);
+const lo=db.prods.filter(p=>p.qty<=p.low).length;if(lo)o.push(`📦 ${lo} ${En()?'items low on stock':'items ka stock kam hai'}`);
+const td=new Date();td.setHours(0,0,0,0);const F=FEST.map(f=>{let x=new Date(td.getFullYear(),f[1]-1,f[2]);if(x<td)x=new Date(td.getFullYear()+1,f[1]-1,f[2]);return[f[0],Math.round((x-td)/MS),f[3]]}).sort((a,b)=>a[1]-b[1])[0];if(F&&F[1]<=45)o.push(`🎉 ${F[0]} ${En()?'in':'mein'} ${F[1]} ${En()?'days':'din'} (approx.): ${F[2]}`);
+return o.length?o:[En()?'Add some sales and udhaar to unlock insights.':'Sales aur udhaar jodiye, insights yahan dikhenge.']}
+function daySummary(){const s=today('sale'),e=today('expense'),st=SOD(),ud=Object.values(db.cust).flat().filter(t=>t.ts>=st),gv=ud.filter(t=>t.amt>0).reduce((a,t)=>a+t.amt,0),rc=-ud.filter(t=>t.amt<0).reduce((a,t)=>a+t.amt,0),lo=db.prods.filter(p=>p.qty<=p.low).map(p=>p.name),h=health();
+const ins=s-e<0?(En()?'Expenses were higher than sales today.':'Aaj kharcha sales se zyada raha.'):gv>rc?(En()?'You gave more credit than you collected.':'Aaj udhaar zyada diya, vasooli kam.'):(En()?'Good day! Keep it up.':'Accha din raha, aise hi chaliye!');
+return En()?`Today: sales ${fmt(s)}, expenses ${fmt(e)}, net ${fmt(s-e)}. Udhaar given ${fmt(gv)}, collected ${fmt(rc)}. `+(lo.length?'Low stock: '+lo.join(', ')+'. ':'Stock is fine. ')+`Health score ${h.sc}/100. `+ins:`Aaj ki sales ${fmt(s)}, kharcha ${fmt(e)}, munafa ${fmt(s-e)}. Udhaar diya ${fmt(gv)}, vasool hua ${fmt(rc)}. `+(lo.length?'Kam stock: '+lo.join(', ')+'. ':'Stock theek hai. ')+`Health score ${h.sc}/100. `+ins}
+function dayClose(){const t=daySummary();modal(`<b>🌙 ${En()?'Day closing':'Din ka hisaab'}</b><p style='line-height:1.6'>${esc(t)}</p><div class='row'><button class='btn g' onclick='say(daySummary())'>🔊 ${En()?'Listen':'Suniye'}</button><a class='btn' style='text-decoration:none' target='_blank' rel='noopener' href='${wa(t)}'>Share</a><button class='btn l' onclick='closeM()'>Close</button></div>`);say(t)}
+function homeExtra(){const h=health(),c=h.sc>=75?'#0b8f5f':h.sc>=50?'#f2b134':'#ff6b5a',C=2*Math.PI*42;
+return`<div class='grid g2' style='margin-bottom:14px'><div class='card'><b>❤️ Business Health Score</b><div class='row' style='margin-top:10px;flex-wrap:nowrap'><svg width='110' height='110' viewBox='0 0 100 100'><circle cx='50' cy='50' r='42' fill='none' stroke='currentColor' opacity='.12' stroke-width='10'/><circle cx='50' cy='50' r='42' fill='none' stroke='${c}' stroke-width='10' stroke-linecap='round' stroke-dasharray='${C*h.sc/100} ${C}' transform='rotate(-90 50 50)'/><text x='50' y='57' text-anchor='middle' font-size='24' font-weight='800' fill='currentColor'>${h.has?h.sc:'--'}</text></svg><div style='font-size:13px'>${h.f.map(f=>`<div>${f[0]}: <b>${f[1]}/${f[2]}</b></div>`).join('')}<div style='color:var(--mu);margin-top:6px'>${h.tip}</div></div></div></div>
+<div class='card'><b>💡 Smart insights</b>${insights().map(i=>`<div class='tl'><div>${esc(i)}</div></div>`).join('')}<button class='btn g' style='margin-top:10px' onclick='dayClose()'>🌙 ${En()?'Day closing summary':'Din ka hisaab'}</button></div></div>`}
+const TR={'Voice':'आवाज़|Awaaz','Sales':'बिक्री|Bikri','Udhaar':'उधार','Stock':'स्टॉक','Analytics':'विश्लेषण|Hisaab-Kitaab','Stats':'आँकड़े|Aankde','Settings':'सेटिंग्स','Home':'होम',
+'Speak Your Business. Manage Your Business.':'अपना व्यापार बोलिए। अपना व्यापार संभालिए।|Apna business boliye. Apna business sambhaliye.',
+'Namaste! Here is today’s overview.':'नमस्ते! यह रहा आज का हिसाब।|Namaste! Ye raha aaj ka overview.',
+'Tap the mic and say “Aaj 1500 rupaye ki sales hui”':'माइक दबाइए और बोलिए “आज 1500 रुपये की बिक्री हुई”|Mic dabakar boliye “Aaj 1500 rupaye ki sales hui”',
+'Today’s sales':'आज की बिक्री|Aaj ki sales','Expenses':'खर्च|Kharcha','Net':'मुनाफ़ा|Munafa','Udhaar pending':'बाकी उधार|Baaki udhaar','Recent activity':'हाल की गतिविधि|Haal ki activity',
+'No activity yet. Your actions will appear here.':'अभी कोई गतिविधि नहीं। आपके काम यहाँ दिखेंगे।|Abhi koi activity nahi. Aapke kaam yahan dikhenge.',
+'Business Health Score':'व्यापार स्वास्थ्य स्कोर|Business Health Score','Smart insights':'स्मार्ट सुझाव|Smart sujhav','Din ka hisaab':'दिन का हिसाब',
+'Daily goal':'आज का लक्ष्य|Aaj ka target','Set goal':'लक्ष्य तय करें|Target set karein','day streak':'दिन लगातार|din ki streak','Daily sales goal (₹)':'रोज़ का बिक्री लक्ष्य (₹)|Rozana sales target (₹)',
+'Voice Assistant':'आवाज़ सहायक|Awaaz Sahayak','Bolkar apni dikkat batayiye · Speak your problem · Language:':'अपनी समस्या बोलकर बताइए · भाषा:|Bolkar apni dikkat batayiye · Language:',
+'Hands-free ON':'हैंड्स-फ्री चालू','Hands-free OFF':'हैंड्स-फ्री बंद',
+'Customer paise nahi de raha':'ग्राहक पैसे नहीं दे रहा','Maal kam ho gaya':'माल कम हो गया','Sales kam hai':'बिक्री कम है','Entry galat ho gayi':'एंट्री गलत हो गई','Mic kaam nahi kar raha':'माइक काम नहीं कर रहा','Kaise use karun?':'कैसे इस्तेमाल करूँ?','Aaj ka hisaab batao':'आज का हिसाब बताओ',
+'Ready':'तैयार|Taiyaar','Listening…':'सुन रहा हूँ…|Sun raha hoon…','Processing…':'समझ रहा हूँ…|Samajh raha hoon…','Speaking…':'बोल रहा हूँ…|Bol raha hoon…','Done ✓':'हो गया ✓|Ho gaya ✓','Something went wrong':'कुछ गड़बड़ हुई|Kuch gadbad hui',
+'Type a command or question…':'कमांड या सवाल लिखिए…|Command ya sawaal likhiye…','Send':'भेजिए|Bhejiye',
+'Namaste! 🙏 Tap the mic or type a command. I only answer from your saved records.':'नमस्ते! 🙏 माइक दबाइए या कमांड लिखिए। मैं सिर्फ़ आपके सेव रिकॉर्ड से जवाब देता हूँ।|Namaste! 🙏 Mic dabaiye ya command likhiye. Main sirf aapke saved records se jawab deta hoon.',
+'Sales & Expenses':'बिक्री और खर्च|Bikri aur Kharcha','Every record you save by voice or manually.':'आवाज़ या हाथ से सेव हर रिकॉर्ड।|Awaaz ya haath se save har record.','Add sale':'बिक्री जोड़ें|Sale jodiye','Add expense':'खर्च जोड़ें|Kharcha jodiye','Edit sale':'बिक्री बदलें|Sale badlein','Edit expense':'खर्च बदलें|Kharcha badlein',
+'When':'कब|Kab','Description':'विवरण|Vivaran','Type':'प्रकार|Prakar','Amount':'रकम|Raqam','sale':'बिक्री|bikri','expense':'खर्च|kharcha','Edit':'बदलें|Badlein','No records yet.':'अभी कोई रिकॉर्ड नहीं।|Abhi koi record nahi.',
+'Udhaar Khata':'उधार खाता','Customers, balances and payments.':'ग्राहक, बाकी रकम और भुगतान।|Customer, baaki raqam aur payment.','Give udhaar':'उधार दें|Udhaar dein','Receive payment':'भुगतान लें|Payment lein','Remind all pending':'सभी बाकी को याद दिलाएँ|Sabko reminder bhejein','No customers yet.':'अभी कोई ग्राहक नहीं।|Abhi koi customer nahi.','Select a customer to see history.':'इतिहास देखने के लिए ग्राहक चुनें।|History dekhne ke liye customer chuniye.','WhatsApp reminder':'व्हाट्सऐप रिमाइंडर|WhatsApp reminder','Undo':'वापस करें|Undo','Safe':'सुरक्षित|Safe','Careful':'सावधान|Careful','Risky':'जोखिम|Risky','New':'नया|Naya',
+'Inventory':'इन्वेंटरी|Stock','Say “Rice 10 stock add” or “Rice 2 becha”.':'बोलिए “Rice 10 stock add” या “Rice 2 becha”।|Boliye “Rice 10 stock add” ya “Rice 2 becha”.','Add product':'प्रोडक्ट जोड़ें|Product jodiye','Edit product':'प्रोडक्ट बदलें|Product badlein','Reorder list to supplier':'सप्लायर को ऑर्डर लिस्ट|Supplier ko order list','Product':'प्रोडक्ट','Qty':'मात्रा|Matra','Price':'दाम|Daam','Status':'स्थिति|Sthiti','Low stock':'कम स्टॉक|Kam stock','In stock':'स्टॉक में|Stock mein','No products yet.':'अभी कोई प्रोडक्ट नहीं।|Abhi koi product nahi.',
+'Daily':'रोज़ाना|Rozana','Weekly':'साप्ताहिक|Haftawar','Monthly':'मासिक|Mahine ka','Transactions':'लेन-देन|Len-den','calculated from your saved records':'आपके सेव रिकॉर्ड से गणना|aapke saved records se hisaab',
+'Preferences':'पसंद|Pasand','Language':'भाषा|Bhasha','Toggle dark mode':'डार्क मोड बदलें|Dark mode badlein','Voice replies on/off':'आवाज़ में जवाब चालू/बंद|Awaaz mein jawab on/off','Data (demo mode)':'डेटा (डेमो मोड)|Data (demo mode)',
+'Supabase isn’t configured, so everything is stored in this browser only. AI answers come from a local rule-based engine reading your real records — no external AI is used.':'Supabase सेट नहीं है, इसलिए सब कुछ सिर्फ़ इसी ब्राउज़र में रहता है। जवाब आपके असली रिकॉर्ड पढ़ने वाले लोकल इंजन से आते हैं — कोई बाहरी AI नहीं।|Supabase set nahi hai, isliye sab kuch sirf isi browser mein rehta hai. Jawab aapke asli records padhne wale local engine se aate hain — koi bahari AI nahi.',
+'Export JSON':'JSON निकालें|JSON export','Reset data':'डेटा मिटाएँ|Data reset','Your shop':'आपकी दुकान|Aapki dukaan','Used in WhatsApp reminders and order lists.':'व्हाट्सऐप रिमाइंडर और ऑर्डर लिस्ट में इस्तेमाल होता है।|WhatsApp reminder aur order list mein use hota hai.','Large text on/off':'बड़े अक्षर चालू/बंद|Bade akshar on/off','Shop name':'दुकान का नाम|Dukaan ka naam','DEMO MODE · data saved on this device only':'डेमो मोड · डेटा सिर्फ़ इसी डिवाइस पर|DEMO MODE · data sirf is device par',
+'Amount (₹)':'रकम (₹)|Raqam (₹)','Save':'सेव करें|Save karein','Cancel':'रद्द करें|Cancel','Confirm':'पक्का करें|Confirm karein','Customer name':'ग्राहक का नाम|Customer ka naam','Name':'नाम|Naam','Quantity':'मात्रा|Matra','Price (₹)':'दाम (₹)|Daam (₹)','Low-stock alert at':'कम स्टॉक चेतावनी|Kam stock alert','WhatsApp reminders':'व्हाट्सऐप रिमाइंडर','Opens WhatsApp with a polite message. You pick the contact and press send.':'विनम्र संदेश के साथ व्हाट्सऐप खुलेगा। आप संपर्क चुनकर भेजें।|Polite message ke saath WhatsApp khulega. Aap contact chunkar send karein.','Close':'बंद करें|Band karein','Reorder list':'ऑर्डर लिस्ट|Order list','Send to supplier':'सप्लायर को भेजें|Supplier ko bhejein','Day closing':'दिन का हिसाब','Listen':'सुनिए|Suniye','Suniye':'सुनिए','Share':'शेयर करें|Share karein','Record sale':'बिक्री दर्ज करें|Sale likhein','Record expense':'खर्च दर्ज करें|Kharcha likhein','Update stock':'स्टॉक अपडेट करें|Stock update karein','Enter a valid amount':'सही रकम डालिए|Sahi raqam daaliye',
+'Namaste! Welcome to DukaanVoice AI':'नमस्ते! DukaanVoice AI में आपका स्वागत है|Namaste! DukaanVoice AI mein swagat hai','Just speak to record sales, udhaar and stock. No typing needed.':'बस बोलकर बिक्री, उधार और स्टॉक दर्ज करें। टाइप करने की ज़रूरत नहीं।|Bas bolkar sales, udhaar aur stock likhein. Typing ki zaroorat nahi.','Next →':'आगे →|Aage →','How it works':'यह कैसे काम करता है|Ye kaise kaam karta hai','You always confirm before anything is saved.':'कुछ भी सेव होने से पहले आप पुष्टि करते हैं।|Kuch bhi save hone se pehle aap confirm karte hain.','Choose your language':'अपनी भाषा चुनिए|Apni bhasha chuniye','Microphone access':'माइक्रोफ़ोन अनुमति|Microphone permission','We use your mic only while you tap the button. Voice is processed by your browser’s speech service. If you skip, you can still type.':'माइक सिर्फ़ तब चलता है जब आप बटन दबाते हैं। आवाज़ आपके ब्राउज़र की स्पीच सेवा से समझी जाती है। छोड़ने पर भी आप टाइप कर सकते हैं।|Mic sirf tab chalta hai jab aap button dabate hain. Awaaz aapke browser ki speech service se samjhi jaati hai. Skip karne par bhi aap type kar sakte hain.','Allow microphone':'माइक की अनुमति दें|Mic allow karein','Skip, I’ll type':'छोड़ें, मैं टाइप करूँगा|Skip, main type karunga'};
+const lk=k=>{const v=TR[k];if(!v)return null;const p=v.split('|');return S.lang==='hindi'?p[0]:(p[1]||null)};
+function trs(s){if(S.lang==='english'||!s)return s;const m=String(s).match(/^([^A-Za-z\u0900-\u097f]*)([\s\S]*?)(\s*)$/);const r=m[2];if(r.startsWith('Please confirm: ')){const a=lk(r.slice(16));return m[1]+(S.lang==='hindi'?'पुष्टि कीजिए: ':'Confirm karein: ')+(a||r.slice(16))+m[3]}const t=lk(r);return t?m[1]+t+m[3]:s}
+function applyLang(root){if(!root||S.lang==='english')return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),L=[];let n;while(n=w.nextNode())L.push(n);L.forEach(n=>{const v=n.nodeValue;if(v.trim()){const t=trs(v);if(t!==v)n.nodeValue=t}});root.querySelectorAll('[placeholder]').forEach(e=>{const t=trs(e.placeholder);if(t!==e.placeholder)e.placeholder=t})}
+const setLang=l=>{S.lang=l;save();render()};
+function langBar(){const h=new Date().getHours(),g=h<12?['Good morning','सुप्रभात','Subh prabhat']:h<17?['Good afternoon','नमस्कार','Namaste']:['Good evening','शुभ संध्या','Shubh sandhya'],i=S.lang==='hindi'?1:S.lang==='hinglish'?2:0;
+return`<div class='row sp' style='margin-bottom:16px'><div><b style='font-size:15px'>${g[i]}, ${esc(S.shop||(i===1?'दुकानदार जी':i===2?'Dukaandar ji':'Shop owner'))} 👋</b><br><small style='color:var(--mu)'>${new Date().toLocaleDateString(S.lang==='hindi'?'hi-IN':'en-IN',{weekday:'long',day:'numeric',month:'long'})}</small></div><div class='row' style='gap:6px'>${[['english','EN'],['hindi','हिं'],['hinglish','Hi-En']].map(([l,t])=>`<button class='btn ${S.lang===l?'g':'l'}' style='padding:7px 11px' onclick="setLang('${l}')">${t}</button>`).join('')}<button class='btn l' style='padding:7px 11px' onclick='toggleTheme()'>🌓</button></div></div>`}
+const qa=i=>[()=>{go('voice');setTimeout(listen,200)},()=>saleForm('sale'),()=>udForm('udhaar'),()=>prodForm()][i]();
+function quick(){const g=S.goal||5000,t=today('sale'),p=Math.min(100,Math.round(t/g*100));let st=0;for(let d=0;d<400;d++){const a=SOD()-d*MS;if(db.sales.some(x=>x.type==='sale'&&x.ts>=a&&x.ts<a+MS))st++;else if(d>0)break}
+return`<div class='grid g4' style='margin-bottom:14px'>${['🎙️ Voice','💰 Add sale','📒 Give udhaar','📦 Add product'].map((a,i)=>`<button class='qa' onclick='qa(${i})'>${a}</button>`).join('')}</div><div class='card' style='margin-bottom:14px'><div class='row sp'><b>🎯 Daily goal</b><button class='btn l' style='padding:6px 12px' onclick='goalForm()'>Set goal</button></div><div class='bar' style='margin:12px 0 6px'><i style='width:${p}%'></i></div><div class='row sp'><span>${fmt(t)} / ${fmt(g)} (${p}%)</span><span><b>🔥 ${st}</b> day streak</span></div></div>`}
+function goalForm(){modal(`<b>🎯 Daily goal</b><br><br>${fld('Daily sales goal (₹)','f1',S.goal||5000,'number')}<div class='row'><button class='btn g' onclick='saveGoal()'>Save</button><button class='btn l' onclick='closeM()'>Cancel</button></div>`)}
+function saveGoal(){const v=num('f1');if(v<=0)return toast('Enter a valid amount');S.goal=v;save();closeM();render()}
+function burst(){for(let i=0;i<14;i++){const e=document.createElement('span');e.textContent=['✨','🎉','💚','₹'][i%4];e.style.cssText=`position:fixed;left:50%;bottom:120px;z-index:50;font-size:22px;pointer-events:none;--x:${(Math.random()-.5)*300}px;animation:fl 1s ease-out forwards`;document.body.append(e);setTimeout(()=>e.remove(),1100)}}
+let AI=null,AIraw=null;Object.assign(TR,{'AI mode on/off':'AI मोड चालू/बंद|AI mode on/off','AI mode: Claude':'AI मोड: Claude|AI mode: Claude','Built-in assistant mode':'बिल्ट-इन सहायक मोड|Built-in assistant mode'});
+function toggleAI(){if(!AIraw)return toast('AI mode works only when opened inside Claude. Using the built-in assistant.');S.noai=!S.noai;AI=S.noai?null:AIraw;save();render();toast(AI?'AI mode on':'AI mode off')}
+function ctx(){const d=x=>new Date(x).toLocaleDateString('en-CA');return JSON.stringify({today:d(Date.now()),weekday:new Date().toLocaleDateString('en-IN',{weekday:'long'}),shop:S.shop||null,upi:S.upi||null,dailyGoal:S.goal||5000,todaySales:today('sale'),todayExpenses:today('expense'),last7days:{sales:sm('sale',6,0),expenses:sm('expense',6,0)},last30days:{sales:sm('sale',29,0),expenses:sm('expense',29,0)},customers:Object.keys(db.cust).map(n=>{const t=trust(n);return{name:n,balance:bal(n),rating:t.l,daysSinceLastPayment:t.days,suggestedLimit:t.lim}}),products:db.prods.map(p=>({name:p.name,qty:p.qty,price:p.price,lowAt:p.low,daysLeft:dl(p)===null?null:Math.round(dl(p)*10)/10})),recentRecords:[...db.sales].sort((a,b)=>b.ts-a.ts).slice(0,40).map(s=>({date:d(s.ts),type:s.type,amt:s.amt,desc:s.desc})),recentActivity:db.log.slice(0,12).map(l=>l.t+' ('+ago(l.ts)+')'),healthScore:health().sc})}
+function aiPrompt(t,h){const lr=S.lang==='hindi'?'Hindi in Devanagari script':S.lang==='english'?'English':'Hinglish (Hindi in Roman letters)';return`You are DukaanVoice, a friendly, highly capable voice assistant for an Indian kirana shopkeeper. You can answer ANY question: their shop data, accounting, pricing and margins, stock planning, GST/UPI/licences (general guidance only; tell them to confirm with a CA or official source for legal or tax decisions), marketing, customers, festivals, personal finance, health, general knowledge, or how to use this app. If a question is not about business, still answer helpfully and briefly.
+Rules: Use ONLY the DATA below for figures about this shop and never invent numbers or records; if data is missing, say so. Reply in ${lr}, but if the shopkeeper writes in another language, reply in that language. Keep replies short and easy to hear (2 to 5 simple sentences, amounts like ₹1,500); use numbered steps only when guiding. No markdown, no emojis.
+To record something (sale, expense, udhaar given, payment received, stock change) return an action. The app will ask the shopkeeper to confirm, so never say it is already saved. For stock use a positive change to add and a negative change when sold. Use an action only when the shopkeeper clearly asks to record something; otherwise action is null.
+Return ONLY JSON, nothing else: {"reply":"...","action":null} where action is null or one of {"type":"sale" or "expense","amt":number,"desc":string,"yesterday":boolean} | {"type":"udhaar" or "payment","name":string,"amt":number} | {"type":"stock","product":string,"change":number}
+DATA: ${ctx()}
+CONVERSATION SO FAR:
+${h||'(none)'}
+SHOPKEEPER NOW SAYS: ${t}`}
+function mkPend(a){if(!a||!a.type)return null;const n=+a.amt;if((a.type==='sale'||a.type==='expense')&&n>0&&n<=1e7)return{type:a.type,amt:n,desc:String(a.desc||a.type).slice(0,60),ts:Date.now()-(a.yesterday?864e5:0)};if((a.type==='udhaar'||a.type==='payment')&&a.name&&n>0&&n<=1e7)return{type:a.type,name:cap(String(a.name).trim()),amt:n,ts:Date.now()};if(a.type==='stock'){const k=String(a.product||'').toLowerCase(),p=db.prods.find(p=>p.name.toLowerCase()===k)||db.prods.find(p=>k&&(p.name.toLowerCase().includes(k)||k.includes(p.name.toLowerCase()))),c=+a.change;if(p&&c)return{type:'stock',pid:p.id,name:p.name,d:c}}return null}
+async function askAI(t){try{const h=msgs.slice(0,-1).filter(m=>m.r==='u'||m.r==='a').slice(-8).map(m=>(m.r==='u'?'Shopkeeper: ':'Assistant: ')+m.t).join('\n'),res=await AI(aiPrompt(t,h),{cache:false}),raw=res.text||'';let o;try{o=JSON.parse(raw.slice(raw.indexOf('{'),raw.lastIndexOf('}')+1))}catch(e){o={reply:raw}}
+const reply=String(o.reply||'').trim()||'Sorry, I could not answer that.',p=mkPend(o.action);msgs.push({r:'a',t:reply});if(p){pend=p;msgs.push({r:'p',p})}else if(o.action)msgs.push({r:'a',t:'I could not prepare that entry. Please use the Sales, Udhaar or Inventory screen.',err:1});setState('success');drawChat();say(reply.slice(0,600));setTimeout(()=>{if(state==='success')setState('idle')},900)}
+catch(e){setState('error');if(e&&e.code==='not_granted'){AI=null;toast('AI permission declined. Using the built-in assistant.')}else toast('AI unavailable right now. Using the built-in assistant.');setTimeout(()=>handle(t,1),300)}}
+function handle(t,nl){t=t.trim();if(!t)return;if(!nl)msgs.push({r:'u',t});setState('processing');if(AI&&!nl){drawChat();askAI(t);return}
+setTimeout(()=>{const r=parse(t),hm=helpFind(t),h=hm&&(r.type==='unknown'||r.type==='query');if(h||r.type==='unknown'){setState(h?'success':'error');bot(h?helpReply(hm):helpFallback());setTimeout(()=>setState('idle'),1000);drawChat();return}if(r.type==='query'){setState('success');bot(answer(r.q));setTimeout(()=>setState('idle'),900)}
+else if(r.type==='unknown'){setState('error');bot('I couldn’t understand that. Try: “Aaj 1500 rupaye ki sales hui”, “Rahul ko 300 udhaar diya”, “Rahul ne 100 diye”, “Rice 10 stock add”.',1);setTimeout(()=>setState('idle'),1200)}
+else{pend=r;setState('success');msgs.push({r:'p',p:r});drawChat();setTimeout(()=>setState('idle'),900)}drawChat()},450)}
+function pendHTML(r){const f=(id,v,ty='text')=>`<input id="${id}" type="${ty}" value="${esc(v)}" style="margin:4px 0">`;
+const T={sale:'Record sale',expense:'Record expense',udhaar:'Give udhaar',payment:'Receive payment',stock:'Update stock'}[r.type];
+let b=r.type==='udhaar'||r.type==='payment'?f('p1',r.name)+f('p2',r.amt,'number'):r.type==='stock'?`<div>${esc(r.name)}: change by</div>`+f('p2',r.d,'number'):f('p1',r.desc)+f('p2',r.amt,'number');
+return`<b>Please confirm: ${T}</b><div style="margin:6px 0">${b}</div><div class="row"><button class="btn g" onclick="confirmP()">Confirm</button><button class="btn l" onclick="cancelP()">Cancel</button></div>`}
+function confirmP(){const r=pend;if(!r)return;const v1=$('#p1')?.value.trim(),v2=+$('#p2').value;
+if(!v2||(r.type!=='stock'&&v2<=0)||isNaN(v2)||(r.type!=='stock'&&v2>1e7)){toast('Enter a valid amount');return}
+if((r.type==='udhaar'||r.type==='payment')&&!v1){toast('Enter customer name');return}
+const ts=r.ts||Date.now();
+if(r.type==='sale'||r.type==='expense'){db.sales.push({id:uid(),amt:v2,desc:v1||r.type,type:r.type,ts});log(r.type==='sale'?'💰':'🧾',`${r.type==='sale'?'Sale':'Expense'} ${fmt(v2)} · ${v1}`)}
+if(r.type==='udhaar'||r.type==='payment'){const n=cap(v1);(db.cust[n]=db.cust[n]||[]).push({id:uid(),amt:r.type==='udhaar'?v2:-v2,ts});log(r.type==='udhaar'?'📒':'✅',`${r.type==='udhaar'?'Udhaar to':'Payment from'} ${n} · ${fmt(v2)}`)}
+if(r.type==='stock'){const p=db.prods.find(p=>p.id===r.pid);p.qty=Math.max(0,p.qty+v2);if(v2<0)(db.sv=db.sv||[]).push({pid:p.id,q:-v2,ts:Date.now()});log('📦',`${p.name} stock ${v2>0?'+':''}${v2} → ${p.qty}`)}
+save();pend=null;burst();msgs=msgs.filter(m=>m.r!=='p');msgs.push({r:'a',t:'✅ Saved successfully.'});setState('success');setTimeout(()=>setState('idle'),900);say('Ho gaya, save ho gaya.');drawChat()}
+function cancelP(){pend=null;msgs=msgs.filter(m=>m.r!=='p');msgs.push({r:'a',t:'Cancelled. Nothing was changed.'});drawChat()}
+function drawChat(){const c=$('#chat');if(!c)return;c.innerHTML=msgs.length?msgs.map(m=>m.r==='p'?`<div class="m a">${pendHTML(m.p)}</div>`:`<div class="m ${m.r}${m.err?' e':''}">${esc(m.t)}</div>`).join(''):'<div class="m a">Namaste! 🙏 Tap the mic or type a command. I only answer from your saved records.</div>';c.scrollTop=1e9;applyLang(c)}
+const sendTxt=()=>{const i=$('#txt');const v=i.value;i.value='';handle(v)};
+// ---------- views ----------
+const words=t=>trs(t).split(' ').map((w,i)=>`<span class="w" style="animation-delay:${i*90}ms">${w}</span>`).join(' ');
+const stat=(l,v,c)=>`<div class="card stat"><small>${l}</small><b data-n="${v}" style="color:${c}">${fmt(v)}</b></div>`;
+const orbBox=()=>`<div class="orbbox" id="orbhost"><button class="btn mic" id="mic" aria-label="Speak" onclick="${S.view==='home'?"go('voice');setTimeout(listen,200)":'listen()'}">🎙️</button></div>`;
+function logHTML(n=8){return db.log.length?db.log.slice(0,n).map((l,i)=>`<div class="tl" style="animation-delay:${i*50}ms"><div class="ic">${l.ic}</div><div><div>${esc(l.t)}</div><small style="color:var(--mu)">${ago(l.ts)}</small></div></div>`).join(''):'<p class="sub">No activity yet. Your actions will appear here.</p>'}
+const V={
+home:()=>`<h1>${words('Speak Your Business. Manage Your Business.')}</h1><p class="sub">Namaste! Here is today’s overview.</p>
+<div class="grid g2" style="margin-bottom:14px"><div class="card">${orbBox()}<p class="sub" style="text-align:center;margin:0">Tap the mic and say “Aaj 1500 rupaye ki sales hui”</p></div>
+<div class="grid g4" style="align-content:start">${stat('Today’s sales',today('sale'),'var(--g)')}${stat('Expenses',today('expense'),'var(--c)')}${stat('Net',today('sale')-today('expense'),'var(--b)')}${stat('Udhaar pending',Object.keys(db.cust).reduce((a,n)=>a+Math.max(0,bal(n)),0),'var(--v)')}</div></div>
+${quick()}${homeExtra()}<div class="card"><b>Recent activity</b>${logHTML()}</div>`,
+voice:()=>`<h1>${words('Voice Assistant')}</h1><p class="sub">Bolkar apni dikkat batayiye · Speak your problem · Language: <b>${S.lang}</b></p><div class="row" style="margin-bottom:12px"><button class="btn ${S.hf?'g':'l'}" onclick="S.hf=!S.hf;render();if(S.hf)listen()">🔁 Hands-free ${S.hf?'ON':'OFF'}</button>${CH.map(c=>`<button class="btn l" onclick="handle('${c}')">${c}</button>`).join('')}</div><div class="grid g2"><div class="card">${orbBox()}<p class="sub" id="st" style="text-align:center;margin:0">Ready</p><p class='sub' style='text-align:center;margin:4px 0 0;font-size:12px'>${AI?'✨ AI mode: Claude':'Built-in assistant mode'}</p></div>
+<div class="card"><div class="chat" id="chat"></div><div class="row" style="margin-top:10px;flex-wrap:nowrap"><input id="txt" placeholder="Type a command or question…" onkeydown="if(event.key==='Enter')sendTxt()"><button class="btn" onclick="sendTxt()">Send</button></div></div></div>`,
+sales:()=>{const l=[...db.sales].sort((a,b)=>b.ts-a.ts);return`<h1>${words('Sales & Expenses')}</h1><p class="sub">Every record you save by voice or manually.</p><div class="row" style="margin-bottom:12px"><button class="btn g" onclick="saleForm('sale')">+ Add sale</button><button class="btn c" onclick="saleForm('expense')">+ Add expense</button></div>
+<div class="card"><table><tr><th>When</th><th>Description</th><th>Type</th><th>Amount</th><th></th></tr>${l.map(s=>`<tr><td>${ago(s.ts)}</td><td>${esc(s.desc)}</td><td><span class="pill ${s.type==='sale'?'ok':'lo'}">${s.type}</span></td><td>${fmt(s.amt)}</td><td><button class="btn l" onclick="saleForm('${s.type}','${s.id}')">Edit</button> <button class="btn l" onclick="delSale('${s.id}')">✕</button></td></tr>`).join('')||'<tr><td colspan=5>No records yet.</td></tr>'}</table></div>`},
+udhaar:()=>{const ns=Object.keys(db.cust);let h=`<h1>${words('Udhaar Khata')}</h1><p class="sub">Customers, balances and payments.</p><div class="row" style="margin-bottom:12px"><button class="btn g" onclick="udForm('udhaar')">+ Give udhaar</button><button class="btn" onclick="udForm('payment')">+ Receive payment</button><button class="btn l" onclick="remind()">💬 Remind all pending</button></div><div class="grid g2"><div class="card">`+(ns.map(n=>`<div class="tl" style="cursor:pointer" onclick="sel='${esc(n)}';render()"><div class="ic">👤</div><div style="flex:1"><b>${esc(n)}</b> ${trustBadge(n)}</div><b style="color:${bal(n)>0?'var(--c)':'var(--g)'}">${fmt(bal(n))}</b></div>`).join('')||'<p class="sub">No customers yet.</p>')+`</div><div class="card">`;
+if(sel&&db.cust[sel])h+=`<b>${esc(sel)} · ${fmt(bal(sel))} due</b> ${trustBadge(sel)}<br><small style='color:var(--mu)'>Suggested limit ${fmt(trust(sel).lim)}</small><div class='row' style='margin:8px 0'><button class='btn g' onclick="remind('${esc(sel)}')">💬 WhatsApp reminder</button></div>`+[...db.cust[sel]].reverse().map(t=>`<div class="tl"><div class="ic">${t.amt>0?'📒':'✅'}</div><div style="flex:1">${t.amt>0?'Udhaar':'Payment'} ${fmt(Math.abs(t.amt))}<br><small style="color:var(--mu)">${ago(t.ts)}</small></div><button class="btn l" onclick="delTx('${t.id}')">Undo</button></div>`).join('');else h+='<p class="sub">Select a customer to see history.</p>';return h+'</div></div>'},
+inv:()=>`<h1>${words('Inventory')}</h1><p class="sub">Say “Rice 10 stock add” or “Rice 2 becha”.</p><div class='row' style='margin-bottom:12px'><button class="btn g" onclick="prodForm()">+ Add product</button><button class="btn l" onclick="reorder()">📲 Reorder list to supplier</button></div><div class="card"><table><tr><th>Product</th><th>Qty</th><th>Price</th><th>Status</th><th></th></tr>${db.prods.map(p=>`<tr><td>${esc(p.name)}</td><td>${p.qty}</td><td>${fmt(p.price)}</td><td><span class="pill ${p.qty<=p.low?'lo':'ok'}">${p.qty<=p.low?'Low stock':'In stock'}</span><br><small style='color:var(--mu)'>${daysLeft(p)}</small></td><td><button class="btn l" onclick="prodForm('${p.id}')">Edit</button> <button class="btn l" onclick="delProd('${p.id}')">✕</button></td></tr>`).join('')||'<tr><td colspan=5>No products yet.</td></tr>'}</table></div>`,
+stats:()=>{const B=buckets();const mx=Math.max(1,...B.map(b=>Math.max(b.s,b.e))),W=560,H=220,bw=W/B.length;const tot=B.reduce((a,b)=>({s:a.s+b.s,e:a.e+b.e,n:a.n+b.n}),{s:0,e:0,n:0});
+return`<h1>${words('Analytics')}</h1><div class="row" style="margin-bottom:12px">${[['d','Daily'],['w','Weekly'],['m','Monthly']].map(([k,l])=>`<button class="btn ${range===k?'g':'l'}" onclick="range='${k}';render()">${l}</button>`).join('')}</div>
+<div class="grid g4" style="margin-bottom:14px">${stat('Sales',tot.s,'var(--g)')}${stat('Expenses',tot.e,'var(--c)')}${stat('Net',tot.s-tot.e,'var(--b)')}<div class="card stat"><small>Transactions</small><b>${tot.n}</b></div></div>
+<div class="card" style="overflow-x:auto"><svg viewBox="0 0 ${W} ${H+30}" style="min-width:420px;width:100%">${B.map((b,i)=>`<rect x="${i*bw+6}" y="${H-b.s/mx*H}" width="${bw/2-6}" height="${b.s/mx*H}" rx="6" fill="#0b8f5f"><title>Sales ${fmt(b.s)}</title></rect><rect x="${i*bw+bw/2}" y="${H-b.e/mx*H}" width="${bw/2-6}" height="${b.e/mx*H}" rx="6" fill="#ff6b5a"><title>Expenses ${fmt(b.e)}</title></rect><text x="${i*bw+bw/2}" y="${H+18}" text-anchor="middle" font-size="11" fill="currentColor" opacity=".7">${b.l}</text>`).join('')}</svg><small style="color:var(--mu)">■ <span style="color:var(--g)">Sales</span> ■ <span style="color:var(--c)">Expenses</span> · calculated from your saved records</small></div>`},
+set:()=>`<h1>${words('Settings')}</h1><div class="grid g2"><div class="card"><b>Preferences</b><p>Language</p><select onchange="setLang(this.value)">${['hinglish','hindi','english'].map(l=>`<option ${S.lang===l?'selected':''}>${l}</option>`).join('')}</select><div class="row" style="margin-top:12px"><button class="btn" onclick="toggleTheme()">Toggle dark mode</button><button class="btn l" onclick="S.speak=!S.speak;save();toast('Voice replies '+(S.speak?'on':'off'))">Voice replies on/off</button><button class='btn l' onclick='toggleAI()'>✨ AI mode on/off</button></div></div>
+<div class="card"><b>Your shop</b><input placeholder='Shop name' value="${esc(S.shop||'')}" onchange='S.shop=this.value.trim();save()' style='margin:8px 0'><input placeholder='UPI ID (name@upi)' value="${esc(S.upi||'')}" onchange='S.upi=this.value.trim();save()'><p class='sub' style='margin:8px 0'>Used in WhatsApp reminders and order lists.</p><button class='btn l' onclick='S.big=!S.big;applyBig();save()'>🔠 Large text on/off</button></div><div class="card"><b>Data (demo mode)</b><p class="sub">Supabase isn’t configured, so everything is stored in this browser only. AI answers come from a local rule-based engine reading your real records — no external AI is used.</p><div class="row"><button class="btn l" onclick="exportData()">Export JSON</button><button class="btn c" onclick="if(confirm('Delete ALL data?')){db={sales:[],cust:{},prods:[],log:[]};save();render();toast('Data cleared')}">Reset data</button></div></div></div>`};
+function buckets(){const B=[],now=new Date();const add=(l,a,b)=>{const f=db.sales.filter(s=>s.ts>=a&&s.ts<b);B.push({l,s:f.filter(x=>x.type==='sale').reduce((q,x)=>q+x.amt,0),e:f.filter(x=>x.type==='expense').reduce((q,x)=>q+x.amt,0),n:f.length})};
+if(range==='d')for(let i=6;i>=0;i--){const d=SOD()-i*864e5;add(new Date(d).toLocaleDateString('en-IN',{weekday:'short'}),d,d+864e5)}
+if(range==='w')for(let i=3;i>=0;i--){const e=SOD()+864e5-i*7*864e5;add(i?i+'w ago':'This wk',e-7*864e5,e)}
+if(range==='m')for(let i=5;i>=0;i--){const a=new Date(now.getFullYear(),now.getMonth()-i,1),b=new Date(now.getFullYear(),now.getMonth()-i+1,1);add(a.toLocaleDateString('en-IN',{month:'short'}),+a,+b)}return B}
+// ---------- forms ----------
+function modal(h){$('#mbody').innerHTML=h;$('#modal').style.display='grid';applyLang($('#mbody'))}const closeM=()=>$('#modal').style.display='none';
+$('#modal').onclick=e=>{if(e.target.id==='modal')closeM()};
+const fld=(l,id,v='',t='text')=>`<label style="font-size:12px;color:var(--mu)">${l}</label><input id="${id}" type="${t}" value="${esc(v)}" style="margin:3px 0 10px">`;
+const num=id=>{const v=+$('#'+id).value;return isNaN(v)?0:v};
+function saleForm(type,id){const s=db.sales.find(x=>x.id===id)||{desc:'',amt:''};modal(`<b>${id?'Edit':'Add'} ${type}</b><br><br>${fld('Description','f1',s.desc)}${fld('Amount (₹)','f2',s.amt,'number')}<div class="row"><button class="btn g" onclick="saveSale('${type}','${id||''}')">Save</button><button class="btn l" onclick="closeM()">Cancel</button></div>`)}
+function saveSale(type,id){const d=$('#f1').value.trim()||type,a=num('f2');if(a<=0||a>1e7)return toast('Enter a valid amount');if(id){const s=db.sales.find(x=>x.id===id);s.desc=d;s.amt=a;log('✏️',`Edited ${type} → ${fmt(a)}`)}else{db.sales.push({id:uid(),amt:a,desc:d,type,ts:Date.now()});log(type==='sale'?'💰':'🧾',`${type==='sale'?'Sale':'Expense'} ${fmt(a)} · ${d}`)}save();closeM();render()}
+function delSale(id){if(!confirm('Delete this record?'))return;db.sales=db.sales.filter(s=>s.id!==id);log('🗑️','Deleted a record');save();render()}
+function udForm(type){modal(`<b>${type==='udhaar'?'Give udhaar':'Receive payment'}</b><br><br>${fld('Customer name','f1',sel||'')}${fld('Amount (₹)','f2','','number')}<div class="row"><button class="btn g" onclick="saveUd('${type}')">Confirm</button><button class="btn l" onclick="closeM()">Cancel</button></div>`)}
+function saveUd(type){const n=cap($('#f1').value.trim()),a=num('f2');if(!n)return toast('Enter a name');if(a<=0||a>1e7)return toast('Enter a valid amount');(db.cust[n]=db.cust[n]||[]).push({id:uid(),amt:type==='udhaar'?a:-a,ts:Date.now()});log(type==='udhaar'?'📒':'✅',`${type==='udhaar'?'Udhaar to':'Payment from'} ${n} · ${fmt(a)}`);sel=n;save();closeM();render()}
+function delTx(id){for(const n in db.cust){const i=db.cust[n].findIndex(t=>t.id===id);if(i>-1){db.cust[n].splice(i,1);log('↩️','Reverted entry for '+n);break}}save();render()}
+function prodForm(id){const p=db.prods.find(x=>x.id===id)||{name:'',qty:'',price:'',low:5};modal(`<b>${id?'Edit':'Add'} product</b><br><br>${fld('Name','f1',p.name)}${fld('Quantity','f2',p.qty,'number')}${fld('Price (₹)','f3',p.price,'number')}${fld('Low-stock alert at','f4',p.low,'number')}<div class="row"><button class="btn g" onclick="saveProd('${id||''}')">Save</button><button class="btn l" onclick="closeM()">Cancel</button></div>`)}
+function saveProd(id){const n=$('#f1').value.trim(),q=num('f2'),pr=num('f3'),lo=num('f4');if(!n||q<0||pr<0)return toast('Enter valid name, quantity and price');if(id){Object.assign(db.prods.find(x=>x.id===id),{name:n,qty:q,price:pr,low:lo});log('✏️','Updated '+n)}else{db.prods.push({id:uid(),name:n,qty:q,price:pr,low:lo});log('📦','Added product '+n)}save();closeM();render()}
+function delProd(id){if(confirm('Delete product?')){db.prods=db.prods.filter(p=>p.id!==id);save();render()}}
+function exportData(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}));a.download='dukaanvoice-data.json';a.click()}
+function toggleTheme(){const d=document.documentElement.dataset.theme==='dark'||(!document.documentElement.dataset.theme&&matchMedia('(prefers-color-scheme:dark)').matches);S.theme=d?'light':'dark';document.documentElement.dataset.theme=S.theme;save()}
+// ---------- shell ----------
+function go(v){S.view=v;render();$('main').scrollTop=0}
+function render(){const nb=NAV.map(([k,i,l])=>`<button class="nv ${S.view===k?'on':''}" onclick="go('${k}')"><span>${i}</span>${l}</button>`).join('');$('#side').innerHTML='<div class="logo">DukaanVoice AI</div>'+nb;$('#bot').innerHTML=NAV.filter(n=>n[0]!=='set'||1).map(([k,i,l])=>`<button class="nv ${S.view===k?'on':''}" onclick="go('${k}')"><span>${i}</span>${l==='Analytics'?'Stats':l}</button>`).join('');
+$('#view').innerHTML=langBar()+V[S.view]();document.querySelectorAll('[data-n]').forEach(e=>{const t=+e.dataset.n,s=performance.now();(function f(n){const p=Math.min(1,(n-s)/900);e.textContent=fmt(t*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(s)});
+if(S.view==='home'||S.view==='voice'){mountOrb();drawChat()}['#side','#bot','#view','#badge'].forEach(s=>applyLang($(s)))}
+function onboard(){let s=0;const steps=[()=>`<div style="font-size:52px">🎙️</div><h1 style="font-size:28px">${words('Namaste! Welcome to DukaanVoice AI')}</h1><p class="sub">Just speak to record sales, udhaar and stock. No typing needed.</p><button class="btn g" onclick="nx()">Next →</button>`,
+()=>`<h1 style="font-size:24px">How it works</h1><p style="text-align:left;line-height:1.9">💰 “Aaj 1500 ki sales hui”<br>📒 “Rahul ko 300 udhaar diya”<br>✅ “Rahul ne 100 diye”<br>📦 “Rice 10 stock add”<br>❓ “Meri aaj kitni sales hui?”</p><p class="sub">You always confirm before anything is saved.</p><button class="btn g" onclick="nx()">Next →</button>`,
+()=>`<h1 style="font-size:24px">Choose your language</h1><div class="row" style="justify-content:center;margin:14px 0">${['hinglish','hindi','english'].map(l=>`<button class="btn ${S.lang===l?'g':'l'}" onclick="S.lang='${l}';ob()">${cap(l)}</button>`).join('')}</div><button class="btn g" onclick="nx()">Next →</button>`,
+()=>`<div style="font-size:48px">🔒</div><h1 style="font-size:24px">Microphone access</h1><p class="sub">We use your mic only while you tap the button. Voice is processed by your browser’s speech service. If you skip, you can still type.</p><div class="row" style="justify-content:center"><button class="btn g" onclick="askMic()">Allow microphone</button><button class="btn l" onclick="fin()">Skip, I’ll type</button></div>`];
+window.ob=()=>{$('#obody').innerHTML=steps[s]();applyLang($('#obody'))};window.nx=()=>{s++;ob()};window.fin=()=>{S.done=true;save();$('#onb').style.display='none';render()};
+window.askMic=async()=>{try{const st=await navigator.mediaDevices.getUserMedia({audio:true});st.getTracks().forEach(t=>t.stop());toast('Microphone enabled')}catch(e){toast('Microphone not allowed — you can type instead')}fin()};
+$('#onb').style.display='grid';ob()}
+load();if(S.theme)document.documentElement.dataset.theme=S.theme;
+if(!db.prods.length&&!db.sales.length&&!S.done){db.prods=[{id:uid(),name:'Rice',qty:25,price:60,low:8},{id:uid(),name:'Atta',qty:4,price:45,low:6},{id:uid(),name:'Sugar',qty:12,price:42,low:5}]}
+setInterval(()=>{const e=$('#st');if(e)e.textContent=trs({idle:'Ready',listening:'Listening…',processing:'Processing…',speaking:'Speaking…',success:'Done ✓',error:'Something went wrong'}[state])},200);
+applyBig();render();if(!S.done)onboard();try{window.claude&&claude.use('sample').then(f=>{AIraw=f||null;AI=S.noai?null:AIraw;if(AI)render()}).catch(()=>{})}catch(e){}
+</script>
+<style>body{background:transparent!important}</style>
+<script type="module" src="/halo-prism-bg.js"></script>
+</body>
+</html>
